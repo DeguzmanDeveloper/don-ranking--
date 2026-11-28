@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DON | RANKING SYSTEM</title>
+
+<style>
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{
+ margin:0;background:#08070c;color:#eee;
+ font-family:Tahoma,Arial,sans-serif;
+ direction:rtl;
+}
+header{
+ text-align:center;padding:28px 12px;
+ background:linear-gradient(140deg,#21083c,#08070c 70%);
+ border-bottom:1px solid #7835b5;
+}
+header h1{color:#c99aff;margin:0;font-size:25px}
+header p{color:#aaa;font-size:12px;letter-spacing:2px}
+nav{
+ display:flex;justify-content:center;gap:8px;
+ flex-wrap:wrap;padding:14px;background:#100c16;
+ position:sticky;top:0;z-index:5;
+ border-bottom:1px solid #30203e;
+}
+nav button{
+ background:#1a1422;color:#ddd;
+ border:1px solid #51306b;
+ padding:12px 19px;border-radius:9px;
+ cursor:pointer;font-size:14px;
+}
+nav button.active,nav button:hover{
+ background:#7828b5;color:white;
+ box-shadow:0 0 12px #8c35c955;
+}
+.page{
+ display:none;max-width:900px;
+ margin:25px auto;padding:0 14px;
+}
+.page.active{display:block}
+.card{
+ background:#111018;border:1px solid #382449;
+ border-radius:14px;padding:20px;
+ margin-bottom:17px;
+ box-shadow:0 5px 20px #0005;
+}
+h2{color:#c99aff;font-size:19px}
+h3{color:#c99aff}
+p,li{line-height:2}
+.muted{color:#aaa}
+.hero{text-align:center;padding:35px 20px}
+.hero h2{font-size:25px}
+.purple{color:#c99aff}
+.center{text-align:center}
+hr{border:0;border-top:1px solid #493052;margin:22px 0}
+.prizes{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:12px;margin-top:15px;
+}
+.prize{
+ background:#1a1222;border:1px solid #68418a;
+ border-radius:12px;text-align:center;padding:17px;
+}
+.prize strong{display:block;font-size:22px;color:#d6aaff;margin:8px}
+.slots{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:10px;
+}
+.slot{
+ display:flex;align-items:center;gap:9px;
+ background:#19151f;border:1px solid #382747;
+ border-radius:9px;padding:11px;
+}
+.slot b{color:#bd83f0}
+.slot input{
+ width:100%;min-width:0;background:#0c0a10;
+ border:1px solid #49345c;color:white;
+ border-radius:6px;padding:9px;
+}
+.small-btn{
+ background:#7026a8;color:white;border:0;
+ padding:10px 15px;border-radius:7px;cursor:pointer;
+}
+.link{color:#c99aff;overflow-wrap:anywhere}
+footer{
+ text-align:center;color:#9d83ad;
+ padding:25px;border-top:1px solid #382449;
+ margin-top:30px;font-size:13px;
+}
+.notice{
+ background:#1c1026;border:1px solid #8241ad;
+ padding:17px;border-radius:12px;text-align:center;
+}
+.results{display:grid;gap:10px}
+.res .rname{flex:1;min-width:0;overflow-wrap:anywhere}
+.rpt{color:#d6aaff;font-weight:bold;direction:ltr;white-space:nowrap}
+.pt-list{display:grid;gap:10px;margin-top:15px}
+.pt{background:#19151f;border:1px solid #382747;border-radius:9px;padding:14px;text-align:center;direction:ltr;font-size:16px;color:#d6aaff;letter-spacing:.5px}
+.pt.neg{border-color:#7a2f4a;color:#ff9db8}
+ol{padding-right:23px}
+li{margin-bottom:8px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>👑 DON RANKING SYSTEM</h1>
+ <p>BUILT TO REMAIN | OFFICIAL RANKING</p>
+</header>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">🏠 صفحه اصلی</button>
+ <button onclick="showPage('rules',this)">⚔️ قوانین</button>
+ <button onclick="showPage('ranking',this)">🏆 رنکینگ</button>
+ <button onclick="showPage('result',this)">📊 RESULT</button>
+ <button onclick="showPage('points',this)">💎 POINT SYSTEM</button>
+</nav>
+
+<!-- MENU 1 : HOME -->
+<div id="home" class="page active">
+
+ <section class="card hero">
+  <h2>🏆 WELCOME TO DON RANKING SYSTEM</h2>
+  <p>به سیستم رسمی رنکینگ DON خوش آمدید.</p>
+  <p>در این چنل، عملکرد تیم‌ها و پلیرها ثبت و رتبه‌بندی می‌شود.</p>
+  <h3>👑 DON | BUILT TO REMAIN</h3>
+ </section>
+
+ <section class="card">
+  <h2>📊 RANKING DETAILS</h2>
+  <ul>
+   <li>رتبه‌بندی تیم‌ها</li>
+   <li>ثبت نتایج مسابقات</li>
+   <li>جدول امتیازات</li>
+   <li>آمار برد و باخت</li>
+   <li>معرفی تیم‌های برتر</li>
+  </ul>
+ </section>
+
+ <section class="card">
+  <h2>⚔️ RANKING RULES</h2>
+  <ol>
+   <li>تمام مسابقات باید با حضور داور برگزار شوند.</li>
+   <li>ثبت نتیجه فقط با مدرک معتبر انجام می‌شود.</li>
+   <li>استفاده از چیت و ابزار غیرمجاز ممنوع است.</li>
+   <li>هرگونه دستکاری نتایج موجب حذف از رنکینگ خواهد شد.</li>
+   <li>اعتراض به نتایج فقط با ارائه مدرک بررسی می‌شود.</li>
+  </ol>
+ </section>
+
+ <section class="notice">
+  👑 رتبه با ادعا به دست نمی‌آید؛ با عملکرد ثابت می‌شود.
+  <h3>DON | RANKING SYSTEM</h3>
+  LEADER: DeGuzman
+ </section>
+
+</div>
+
+<!-- MENU 2 : RULES -->
+<div id="rules" class="page">
+
+ <section class="card center">
+  <h2>⚔️ قوانین و مقررات مسابقات RANKING</h2>
+  <p class="muted">DON OFFICIAL RULES</p>
+ </section>
+
+ <section class="card">
+  <h2>📌 بخش اول: قوانین داخل بازی</h2>
+  <ol>
+   <li>مشاهده بازی توسط دیگران (Spectating) ممنوع است. گزینه مشاهده بازی باید در تنظیمات غیرفعال شود.</li>
+   <li>استفاده از «Voice All» ممنوع است و ویس باید در حالت تیمی یا دوستانه باشد.</li>
+   <li>استفاده از کلمات زشت و ناپسند در سرور یا لابی مسابقات ممنوع است.</li>
+   <li>تیم‌آپ (همکاری با تیم‌های دیگر) ممنوع است و در روم‌های دابل و سولو، تیم‌آی کردن منجر به بن دائمی می‌شود.</li>
+   <li>کیل دادن عمدی در بازی‌های کلی ممنوع است.</li>
+   <li>استفاده از هک، چیت، گلیچ (باگ بازی)، VPN و DNS ممنوع است. (در صورت نیاز، با ادمین هماهنگی کنید.)</li>
+   <li>استفاده از استریم مود در لابی مسابقات ممنوع است.</li>
+   <li>استفاده از گان‌های بالستیک (پروفایر، وار ماشین، تمپست، اپراتور) و شاتگان‌های لگ‌زنی از جمله Echo، HS2126، Striker، Jack-12 و R-9 در روم‌های بتل ممنوع است.</li>
+   <li>هر بازیکن باید طبق جایگاه و شماره تیمی ثبت‌شده در پیام، در همان تیم در بازی شرکت کند. در غیر این صورت، توسط ادمین از روم حذف خواهد شد.</li>
+  </ol>
+ </section>
+
+ <section class="card">
+  <h2>⚖️ بخش دوم: قوانین جریمه‌ها و تخلفات</h2>
+  <ol>
+   <li>جریمه‌ها بسته به شدت تخلف شامل اخطار، محرومیت</li>
+   <li>هرگونه اختلاف یا گزارش تخلف باید ظرف ۳۰ دقیقه پس از وقوع، به‌صورت کتبی و با مدارک معتبر از طریق پشتیبانی (Deguzman) ارسال شود. گزارش‌های پس از آن زمان قابل پیگیری نیستند.</li>
+   <li>بازیکنان حق ارسال گزارش‌های خود به سایر بازیکنان را ندارند.</li>
+   <li>برگزارکننده حق پخش هر مسابقه را دارد. بازیکنان بدون هماهنگی با برگزارکننده حق استریم یا پخش مسابقات را ندارند.</li>
+   <li>با شرکت در مسابقه، بازیکنان با جمع‌آوری و استفاده از اطلاعات شخصی خود طبق سیاست‌های حریم خصوصی مخصوص موافقت می‌کنند.</li>
+   <li>مسابقات و هرگونه اختلاف تحت قوانین حوزه قضایی برگزارکننده اداره می‌شود.</li>
+  </ol>
+ </section>
+
+ <section class="notice">
+  <h2>👑 توجه داشته باشید</h2>
+  <p>شرکت در مسابقات به منزله پذیرش تمامی قوانین فوق است.</p>
+  <p>عدم آگاهی از قوانین، مسئولیت تخلف را از بازیکن سلب نمی‌کند.</p>
+  <h3>DON | RANKING SYSTEM</h3>
+  OWNER: DeGuzman
+ </section>
+
+</div>
+
+<!-- MENU 3 : RANKING -->
+<div id="ranking" class="page">
+
+ <section class="card center">
+  <h2>🏆 DON × LUCIFER RANKING</h2>
+  <p>👑 SPONSORS: LUCIFER × DON CLAN × Deguzman</p>
+  <p>🎮 CAPACITY: 15 TEAMS</p>
+ </section>
+
+ <section class="card">
+  <h2 class="center">━━━━━━ PRIZE POOL ━━━━━━</h2>
+  <div class="prizes">
+   <div class="prize">🥇 TOP 1<strong>400T</strong></div>
+   <div class="prize">🥈 TOP 2<strong>300T</strong></div>
+   <div class="prize">⭐ MVP<strong>SPECIAL PRIZE</strong></div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2 class="center">━━━━━━ TEAM SLOTS ━━━━━━</h2>
+  <div class="slots" id="slots"></div>
+ </section>
+
+ <section class="card">
+  <h2 class="center">━━━━━━ RULES ━━━━━━</h2>
+  <ol>
+   <li>تمام بازیکنان باید تگ کلن داشته باشند.</li>
+   <li>فقط تیم‌های دارای تگ کلن اجازه شرکت دارند.</li>
+   <li>جایزه هر تیم با توافق اعضا قابل تقسیم است.</li>
+   <li>جایزه MVP به بهترین بازیکن تعلق می‌گیرد.</li>
+   <li>رعایت قوانین مسابقات برای همه الزامی است.</li>
+   <li>هزینه ورودی هر اسکواد 50T می‌باشد و پرداخت آن قبل از شروع مسابقات الزامی است. عدم پرداخت به‌منزله انصراف از شرکت در رنکینگ خواهد بود.</li>
+  </ol>
+ </section>
+
+ <section class="card">
+  <h2 class="center">━━━━━━ RANKING COMMUNITY ━━━━━━</h2>
+  <p>📢 RANKING CHANNEL:</p>
+  <p>🔗 <span class="link">@DON_RankingSystem</span></p>
+  <p>💬 RANKING GROUP:</p>
+  <p><a class="link" href="https://rubika.ir/joing/BBGGBFCAD0HAKUGGRFVYEVBLDKCMRLYM" target="_blank">ورود به گروه رنکینگ</a></p>
+ </section>
+
+ <section class="card center">
+  <h2>━━━━━━━ HOST ━━━━━━━</h2>
+  <h3>👑 DON CLAN</h3>
+  <p>💜 SPONSOR: LUCIFER</p>
+  <h3>🔥 DON | BUILT TO REMAIN.</h3>
+ </section>
+
+ <section class="notice">
+  <h2>━━━━━━━ REGISTRATION MANAGEMENT ━━━━━━━</h2>
+  <p>📩 جهت ثبت‌نام و هماهنگی رنکینگ PV:</p>
+  <h3>👤 @DonDeguzman_codm</h3>
+  <p>برای رزرو اسلات و پرداخت ورودی با آیدی بالا در ارتباط باشید.</p>
+ </section>
+
+</div>
+
+<!-- MENU 4 : RESULT -->
+<div id="result" class="page">
+
+ <section class="card center">
+  <h2>📊 DON RANKING RESULT</h2>
+  <p class="muted">OFFICIAL RESULT TABLE</p>
+ </section>
+
+ <section class="card">
+  <h2 class="center">━━━━━━ RESULT ━━━━━━</h2>
+  <div class="results" id="results"></div>
+ </section>
+
+</div>
+
+<!-- MENU 5 : POINT SYSTEM -->
+<div id="points" class="page">
+
+ <section class="card center">
+  <h2>💎 DON POINT SYSTEM</h2>
+  <p class="muted">قوانین امتیازدهی رنکینگ</p>
+ </section>
+
+ <section class="card">
+  <h2 class="center">━━━━━━ POINTS ━━━━━━</h2>
+  <div class="pt-list">
+   <div class="pt">𝙏𝙀𝙈𝘼1⇨ 20ᴾᴼᴵᴺᵀ</div>
+   <div class="pt">𝙏𝙀𝙈𝘼2⇨ 15 ᴾᴼᴵᴺᵀ</div>
+   <div class="pt">𝙏𝙀𝙈𝘼3⇨ 10 ᴾᴼᴵᴺᵀ</div>
+   <div class="pt">𝙃𝘼𝙍 𝙆𝙄𝙇𝙇⇨ 2 ᴾᴼᴵᴺᵀ</div>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2 class="center">━━━━━━ PENALTY ━━━━━━</h2>
+  <div class="pt-list">
+   <div class="pt neg">Gan Ban ⇨ -5 ᴾᴼᴵᴺᵀ</div>
+   <div class="pt neg">Vehicle use in the last 3 zones ⇨ -10 ᴾᴼᴵᴺᵀ</div>
+  </div>
+ </section>
+
+</div>
+
+<footer>
+ DON | RANKING SYSTEM<br>
+ OWNER: DeGuzman
+</footer>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// نام تیم‌ها را اینجا بنویس (۱۵ مورد)
+const slots=[
+ 'Don Family', // 01
+ '', // 02
+ '', // 03
+ '', // 04
+ '', // 05
+ '', // 06
+ '', // 07
+ '', // 08
+ '', // 09
+ '', // 10
+ '', // 11
+ '', // 12
+ '', // 13
+ '', // 14
+ '' // 15
+];
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function drawSlots(){
+ const area=document.getElementById('slots');
+ area.innerHTML=slots.map((name,i)=>`
+   <div class="slot">
+    <b>${String(i+1).padStart(2,'0')}.</b>
+    <span>${escapeHTML(name||'[ TEAM NAME ]')}</span>
+   </div>`).join('');
+}
+drawSlots();
+
+// نتایج: ['اسم تیم', امتیاز]  (۱۵ مورد)
+const results=[
+ ['', ''], // 01
+ ['', ''], // 02
+ ['', ''], // 03
+ ['', ''], // 04
+ ['', ''], // 05
+ ['', ''], // 06
+ ['', ''], // 07
+ ['', ''], // 08
+ ['', ''], // 09
+ ['', ''], // 10
+ ['', ''], // 11
+ ['', ''], // 12
+ ['', ''], // 13
+ ['', ''], // 14
+ ['', ''] // 15
+];
+
+function drawResults(){
+ document.getElementById('results').innerHTML=results.map((r,i)=>`
+   <div class="slot res">
+    <b>${String(i+1).padStart(2,'0')}.</b>
+    <span class="rname">${escapeHTML(r[0]||'[ TEAM NAME ]')}</span>
+    <span class="rpt">${escapeHTML((r[1]===''||r[1]==null)?'[ POINT ]':r[1])}</span>
+   </div>`).join('');
+}
+drawResults();
+</script>
+
+</body>
+</html>
